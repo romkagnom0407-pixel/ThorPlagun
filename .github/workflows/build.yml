@@ -1,0 +1,29 @@
+name: Build ThorHammer
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Скачать файлы репозитория
+        uses: actions/checkout@v4
+
+      - name: Установить Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+
+      - name: Собрать плагин
+        run: mvn -B clean package
+
+      - name: Сохранить готовый jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: ThorHammer
+          path: target/ThorHammer.jar

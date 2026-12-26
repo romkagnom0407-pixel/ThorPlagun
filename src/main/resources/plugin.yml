@@ -1,0 +1,20 @@
+name: ThorHammer
+version: 1.0
+main: ru.example.thorhammer.ThorHammer
+
+commands:
+  thorid:
+    description: Показывает UUID игрока
+    usage: /thorid
+
+  thorgive:
+    description: Выдаёт Молот Тора
+    usage: /thorgive
+
+  thorflight:
+    description: Включает или выключает быстрый полёт
+    usage: /thorflight
+
+  thorweather:
+    description: Изменяет погоду
+    usage: /thorweather clear|rain|thunder
